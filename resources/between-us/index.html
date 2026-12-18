@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta
+            name="description"
+            content="BetweenUs brings you a question for two, quick date games and a fillable couples’ guide. Play side by side or over a call."
+        />
+        <title>BetweenUs • A little time for two</title>
+        <link rel="icon" href="/between-us-assets/love.svg" />
+        <link rel="stylesheet" href="/between-us-assets/main.css" />
+        <script defer src="/between-us-assets/main.js"></script>
+    </head>
+    <body id="home">
+        <svg xmlns="http://www.w3.org/2000/svg" style="position: absolute; width: 0; height: 0" aria-hidden="true">
+            <defs>
+                <symbol id="heart" viewBox="0 0 24 24">
+                    <path d="M12 21S2 15 2 8.6C2 2.9 9 1 12 6.2C15 1 22 2.9 22 8.6C22 15 12 21 12 21Z" />
+                </symbol>
+                <symbol id="save" viewBox="0 0 24 24">
+                    <path d="M5 21V5Q5 3 7 3H17Q19 3 19 5V21L12 16Z" />
+                </symbol>
+                <symbol id="shuffle" viewBox="0 0 24 24">
+                    <path
+                        d="M3 6H5Q8 6 10 9M14 15Q16 18 18 18H21M18 15L21 18L18 21M3 18H5C11 18 13 6 18 6H21M18 3L21 6L18 9"
+                    />
+                </symbol>
+                <symbol id="talk" viewBox="0 0 24 24">
+                    <path
+                        d="M16 9A7 6 0 1 1 2 9A7 6 0 1 1 16 9ZM6 14L3 17L3.5 12M18.5 10A6 5 0 0 1 20 19L21 22L17 20A7 5 0 0 1 10 17"
+                    />
+                </symbol>
+                <symbol id="download" viewBox="0 0 24 24">
+                    <path d="M12 3V15M7 10L12 15L17 10M3 16V19Q3 21 5 21H19Q21 21 21 19V16" />
+                </symbol>
+                <symbol id="star" viewBox="0 0 24 24">
+                    <path d="M12 1Q13 11 23 12Q13 13 12 23Q11 13 1 12Q11 11 12 1" fill="currentColor" stroke="none" />
+                </symbol>
+                <symbol id="clock" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 6V12L16 14" />
+                </symbol>
+            </defs>
+        </svg>
+        <header>
+            <a class="brand" href="#home"
+                ><img src="/between-us-assets/love.svg" width="40" height="36" alt="" />BetweenUs</a
+            >
+            <nav><a href="#home">Home</a><a href="#play">Activities</a><a href="#guide">Couples’ guide</a></nav>
+            <button class="light" id="saved">
+                <svg class="icon"><use href="#save" /></svg>Saved<span id="count"></span>
+            </button>
+        </header>
+        <main>
+            <section class="hero" aria-labelledby="question">
+                <div class="sky">
+                    <div class="label">
+                        <svg class="icon"><use href="#star" /></svg><span id="label">Today’s question</span
+                        ><svg class="icon"><use href="#star" /></svg>
+                    </div>
+                    <h1 id="question" aria-live="polite">What’s one little thing I do that makes you feel loved?</h1>
+                    <div class="row">
+                        <button id="answer">
+                            <svg class="icon"><use href="#talk" /></svg>Answer together
+                        </button>
+                        <button class="round" id="shuffleQ" title="Shuffle questions" aria-label="Shuffle questions">
+                            <svg class="icon"><use href="#shuffle" /></svg>
+                        </button>
+                        <button
+                            class="round"
+                            id="favorite"
+                            title="Save question"
+                            aria-label="Save question"
+                            aria-pressed="false"
+                        >
+                            <svg class="icon"><use href="#heart" /></svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            <section id="play">
+                <div class="sectionHeading">
+                    <h2>Play together</h2>
+                    <button class="text" id="random">
+                        <svg class="icon"><use href="#shuffle" /></svg>Surprise us
+                    </button>
+                </div>
+                <div class="cards">
+                    <button class="activity pink" id="mood">
+                        <span class="time"
+                            ><svg class="icon"><use href="#clock" /></svg>2 min</span
+                        >
+                        <strong>Mood check-in</strong><span>Share how you’re <br />feeling today.</span>
+                        <svg viewBox="0 0 150 145" class="art" aria-hidden="true">
+                            <ellipse cx="79" cy="127" rx="57" ry="7" fill="#e79498" opacity=".36" />
+                            <g transform="rotate(-12 58 70)">
+                                <path
+                                    d="M65 108C54 99 6 79 9 47C11 22 41 16 59 37C85 7 117 30 110 57C104 78 87 94 65 108"
+                                    fill="#ee6179"
+                                    stroke="#983950"
+                                    stroke-width="2.6"
+                                />
+                                <path
+                                    d="M19 47Q22 34 35 33"
+                                    fill="none"
+                                    stroke="#ffb7b8"
+                                    stroke-width="6"
+                                    stroke-linecap="round"
+                                />
+                                <g fill="#612340">
+                                    <ellipse cx="45" cy="58" rx="3.2" ry="5" />
+                                    <ellipse cx="76" cy="58" rx="3.2" ry="5" />
+                                </g>
+                                <path
+                                    d="M55 62Q60 71 66 62"
+                                    stroke="#612340"
+                                    fill="none"
+                                    stroke-width="3"
+                                    stroke-linecap="round"
+                                />
+                            </g>
+                            <g transform="rotate(12 96 100)">
+                                <path
+                                    d="M99 129C92 124 58 107 59 87C60 67 83 62 96 77C111 55 140 71 134 91Q130 109 99 129Z"
+                                    fill="#ffb3b3"
+                                    stroke="#983950"
+                                    stroke-width="2.6"
+                                />
+                                <path
+                                    d="M77 91Q82 85 86 91M103 91Q108 85 112 91M90 95Q95 102 100 95"
+                                    fill="none"
+                                    stroke="#612340"
+                                    stroke-width="2.6"
+                                    stroke-linecap="round"
+                                />
+                            </g>
+                            <path
+                                d="M117 5L121 16L132 20L121 24L117 35L113 24L102 20L113 16Z"
+                                fill="#fff6cb"
+                                stroke="#a74d55"
+                                stroke-width="1.7"
+                            />
+                            <path d="M21 93l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="white" />
+                        </svg>
+                    </button>
+                    <button class="activity lilac" id="game">
+                        <span class="time"
+                            ><svg class="icon"><use href="#clock" /></svg>5 min</span
+                        >
+                        <strong>This or that</strong><span>Pick a side and <br />compare answers.</span>
+                        <svg viewBox="0 0 150 145" class="art" aria-hidden="true">
+                            <ellipse cx="78" cy="130" rx="53" ry="7" fill="#a88dcf" opacity=".3" />
+                            <g stroke="#51396c" stroke-width="2.5">
+                                <g transform="rotate(-18 59 72)">
+                                    <rect x="20" y="21" width="72" height="99" rx="10" fill="#987ad8" />
+                                    <rect x="25" y="21" width="70" height="94" rx="9" fill="#fff8ee" />
+                                    <path
+                                        d="M58 93C48 84 31 71 38 60Q46 49 58 61Q71 48 78 60C86 72 67 86 58 93Z"
+                                        fill="#f7839a"
+                                    />
+                                    <path d="M34 34v9m-4-4h8" />
+                                </g>
+                                <g transform="rotate(17 96 79)">
+                                    <rect x="59" y="32" width="71" height="96" rx="9" fill="#987ad8" />
+                                    <rect x="62" y="29" width="70" height="95" rx="9" fill="#b497ee" />
+                                    <path
+                                        d="M96 52L103 68L120 70L107 82L111 99L96 90L81 99L84 82L72 70L89 68Z"
+                                        fill="#ffdb72"
+                                        stroke-linejoin="round"
+                                    />
+                                    <path d="M72 40v9m-4-4h8m45 58v9m-4-4h8" />
+                                </g>
+                            </g>
+                            <path d="M100 5l3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" fill="white" />
+                        </svg>
+                    </button>
+                    <button class="activity butter" id="date">
+                        <span class="time"
+                            ><svg class="icon"><use href="#clock" /></svg>10–30 min</span
+                        >
+                        <strong>Date roulette</strong><span>Spin for your next <br />date idea.</span>
+                        <svg viewBox="0 0 150 145" class="art" aria-hidden="true">
+                            <ellipse cx="76" cy="130" rx="54" ry="6" fill="#e8ac61" opacity=".32" />
+                            <g stroke="#803e35" stroke-width="2.5" stroke-linejoin="round">
+                                <path d="M66 101L53 126H104L89 101Z" fill="#f38b68" />
+                                <circle cx="77" cy="72" r="54" fill="#e9874c" />
+                                <circle cx="77" cy="68" r="54" fill="#fff2c0" />
+                                <circle cx="77" cy="68" r="47" fill="#ffcd58" />
+                                <path
+                                    d="M77 68V21A47 47 0 0 1 110 35L44 101A47 47 0 0 1 30 68H124A47 47 0 0 1 110 101L44 35A47 47 0 0 1 77 21V115A47 47 0 0 0 110 101Z"
+                                    fill="#fa9379"
+                                    stroke="none"
+                                />
+                                <path d="M77 21V115M30 68H124M44 35L110 101M44 101L110 35" stroke-width="1.7" />
+                                <circle cx="77" cy="68" r="17" fill="#fff4ce" />
+                                <path
+                                    d="M77 78C59 66 71 56 77 64C84 55 94 67 77 78Z"
+                                    fill="#ef667a"
+                                    stroke-width="1.4"
+                                />
+                                <path d="M65 10Q77 5 89 10L77 35Z" fill="#ef796e" />
+                            </g>
+                            <path
+                                d="M18 10l4 10 9 4-9 3-4 10-3-10-10-3 10-4Z"
+                                fill="#fff"
+                                stroke="#a46635"
+                                stroke-width="1.5"
+                            />
+                        </svg>
+                    </button>
+                </div>
+            </section>
+            <section id="guide">
+                <img
+                    src="/between-us-assets/cover.png"
+                    alt="Seven Little Dates workbook cover"
+                    width="148"
+                    height="207"
+                />
+                <div>
+                    <div class="label">Couples’ guide</div>
+                    <h2>Seven Little Dates</h2>
+                    <p>
+                        Make time for two, even across time zones. Try seven guided dates, 12 conversation cards and a
+                        shared planning page.
+                    </p>
+                    <a class="btn" download="BetweenUs-Guide.pdf" href="/guide/download"
+                        ><svg class="icon"><use href="#download" /></svg>Download guide</a
+                    ><small>Fillable PDF · 14 pages</small>
+                </div>
+            </section>
+        </main>
+        <footer><span>BetweenUs</span><button class="text" id="privacy">How your data stays private</button></footer>
+        <dialog aria-labelledby="title">
+            <button id="close" aria-label="Close">×</button>
+            <div id="inside"></div>
+        </dialog>
+        <div id="toast" role="status"></div>
+    </body>
+</html>
