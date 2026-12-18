@@ -1,4 +1,5 @@
 pub mod account;
+pub mod call_ice_servers;
 pub mod call_minutes;
 pub mod calls;
 pub mod guide;

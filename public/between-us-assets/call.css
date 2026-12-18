@@ -29,7 +29,8 @@
     aspect-ratio: 4 / 3;
 }
 .stage.audio video {
-    display: none;
+    opacity: 0;
+    pointer-events: none;
 }
 .stage figcaption {
     position: relative;
@@ -79,4 +80,7 @@
     .stage {
         grid-template-columns: 1fr;
     }
+}
+.controls [hidden] {
+    display: none;
 }

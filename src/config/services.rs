@@ -17,3 +17,11 @@ pub struct CallServer {
     #[env("REVERB_SCHEME", default = "http")]
     pub scheme: String,
 }
+
+#[derive(Clone, Section)]
+pub struct CloudflareTurn {
+    #[env("CLOUDFLARE_TURN_KEY_ID")]
+    pub key_id: Option<String>,
+    #[env("CLOUDFLARE_TURN_KEY_SECRET")]
+    pub key_secret: Option<String>,
+}
