@@ -1,0 +1,63 @@
+{% extends "between-us.layout" %}
+{% block title %}My account{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/between-us-assets/auth.css" />{% endblock %}
+{% block content %}
+<section class="panel">
+    <div class="label">My account</div>
+    <h1>Hi, {{ user.name }}</h1>
+
+    {% if session("status") %}
+    <p class="status" role="status">{{ session("status") }}</p>
+    {% endif %}
+
+    <dl>
+        <dt>Email</dt>
+        <dd>{{ user.email }}</dd>
+        <dt>Signed in with</dt>
+        <dd>{% if user.provider %}{{ user.provider|title }}{% else %}Test login{% endif %}</dd>
+        <dt>Package</dt>
+        <dd>{{ plan }} · <a class="text" href="/pricing">See packages</a></dd>
+        <dt>Audio calls</dt>
+        <dd>{% if audio_minutes %}{{ audio_used }} of {{ audio_minutes }} min used this month{% else %}Not included{% endif %}</dd>
+        <dt>Video calls</dt>
+        <dd>{% if video_minutes %}HD · {{ video_used }} of {{ video_minutes }} min used this month{% else %}Not included{% endif %}</dd>
+    </dl>
+
+    <h2>Start a call</h2>
+    <p>Start a call, then send the link to your partner.</p>
+    <div class="calls">
+        <form method="POST" action="/calls">
+            {{ csrf_field() }}
+            <input type="hidden" name="kind" value="audio" />
+            <button type="submit" {% if not audio_minutes %}class="locked"{% endif %}>Start audio call</button>
+            {% if not audio_minutes %}<small>Needs Plus or Together</small>{% endif %}
+        </form>
+        <form method="POST" action="/calls">
+            {{ csrf_field() }}
+            <input type="hidden" name="kind" value="video" />
+            <button type="submit" {% if not video_minutes %}class="locked"{% endif %}>Start video call</button>
+            {% if not video_minutes %}<small>Needs Together</small>{% endif %}
+        </form>
+    </div>
+
+    {% if test_tools %}
+    <form class="switcher" method="POST" action="/account/plan">
+        {{ csrf_field() }}
+        <input type="hidden" name="_method" value="PUT" />
+        <label for="plan">Test package</label>
+        <select id="plan" name="plan">
+            {% for option in plans %}
+            <option value="{{ option.value }}" {% if option.current %}selected{% endif %}>{{ option.name }}</option>
+            {% endfor %}
+        </select>
+        <button class="light" type="submit">Switch</button>
+        <small>Local development only. No payment is taken.</small>
+    </form>
+    {% endif %}
+
+    <form class="signout" method="POST" action="/logout">
+        {{ csrf_field() }}
+        <button class="light" type="submit">Sign out</button>
+    </form>
+</section>
+{% endblock %}

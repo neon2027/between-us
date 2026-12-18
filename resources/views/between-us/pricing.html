@@ -1,0 +1,226 @@
+{% extends "between-us.layout" %}
+{% block title %}Pricing{% endblock %}
+{% block description %}BetweenUs packages: play for free, or add audio and video calls to stay close from anywhere.{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/between-us-assets/pricing.css" />{% endblock %}
+{% block pricing_current %}class="on" aria-current="page"{% endblock %}
+{% block content %}
+
+            <section class="intro">
+                <div class="label">Pricing</div>
+                <h1>Pick what fits the two of you</h1>
+                <p>
+                    Every activity is free to play side by side. Add calls when you’re apart, and talk, laugh and play
+                    together from anywhere.
+                </p>
+            </section>
+
+            <section class="plans" aria-label="Packages">
+                <article class="plan pink">
+                    <h2>Free</h2>
+                    <div class="price"><b>₱0</b><span>forever</span></div>
+                    <p>For playing side by side.</p>
+                    <ul>
+                        <li>Daily question &amp; activities</li>
+                        <li>Saved questions</li>
+                        <li>Couples’ guide PDF</li>
+                        <li class="no">Audio calls</li>
+                        <li class="no">Video calls</li>
+                    </ul>
+                    <a class="btn" href="/">Start free</a>
+                </article>
+                <article class="plan lilac">
+                    <h2>Plus</h2>
+                    <div class="price"><b>₱249</b><span>/ month</span></div>
+                    <p>For couples who talk every day.</p>
+                    <ul>
+                        <li>Everything in Free</li>
+                        <li>Audio calls · 300 min / month</li>
+                        <li>Play activities during a call</li>
+                        <li class="no">Video calls</li>
+                    </ul>
+                    <button disabled>Coming soon</button>
+                </article>
+                <article class="plan butter best">
+                    <span class="badge">Best value</span>
+                    <h2>Together</h2>
+                    <div class="price"><b>₱499</b><span>/ month</span></div>
+                    <p>For long distance, face to face.</p>
+                    <ul>
+                        <li>Everything in Plus</li>
+                        <li>Audio calls · 600 min / month</li>
+                        <li>HD video calls · 600 min / month</li>
+                        <li>Play activities during a call</li>
+                    </ul>
+                    <button disabled>Coming soon</button>
+                </article>
+            </section>
+
+            <section class="value" aria-labelledby="valueTitle">
+                <div>
+                    <div class="label">Worth the price</div>
+                    <h2 id="valueTitle">More time together for every peso</h2>
+                    <p>
+                        Each step up adds call time faster than it adds cost. Together doubles the price of Plus but
+                        gives four times the call minutes.
+                    </p>
+                    <div class="tiles">
+                        <div><b>₱49.80</b><span>per call hour on Plus</span></div>
+                        <div class="best"><b>₱24.95</b><span>per call hour on Together</span></div>
+                    </div>
+                </div>
+                <figure>
+                    <svg viewBox="0 0 640 320" role="img" aria-labelledby="chartTitle chartDesc">
+                        <title id="chartTitle">Monthly price against included call minutes</title>
+                        <desc id="chartDesc">
+                            Free costs ₱0 with no call minutes and 4 features. Plus costs ₱249 with 300 audio minutes
+                            and 6 features. Together costs ₱499 with 1,200 audio and video minutes and 8 features.
+                        </desc>
+                        <g class="grid">
+                            <line x1="70" x2="610" y1="215" y2="215" />
+                            <line x1="70" x2="610" y1="160" y2="160" />
+                            <line x1="70" x2="610" y1="105" y2="105" />
+                            <line x1="70" x2="610" y1="50" y2="50" />
+                        </g>
+                        <line class="axis" x1="70" x2="610" y1="270" y2="270" />
+                        <g class="ticks" text-anchor="end">
+                            <text x="60" y="274">0</text>
+                            <text x="60" y="219">300</text>
+                            <text x="60" y="164">600</text>
+                            <text x="60" y="109">900</text>
+                            <text x="60" y="54">1,200</text>
+                        </g>
+                        <g class="ticks" text-anchor="middle">
+                            <text x="70" y="292">₱0</text>
+                            <text x="334.5" y="292">₱249</text>
+                            <text x="600" y="292">₱499</text>
+                        </g>
+                        <text class="axisTitle" x="340" y="314" text-anchor="middle">Monthly price</text>
+                        <text class="axisTitle" x="14" y="160" text-anchor="middle" transform="rotate(-90 14 160)">
+                            Call minutes / month
+                        </text>
+                        <polyline class="line" points="70,270 334.5,215 600,50" />
+                        <g class="point">
+                            <title>Free: ₱0 · no calls · 4 features</title>
+                            <circle class="hit" cx="70" cy="270" r="18" />
+                            <circle cx="70" cy="270" r="6" />
+                        </g>
+                        <g class="point">
+                            <title>Plus: ₱249 · 300 audio min · 6 features</title>
+                            <circle class="hit" cx="334.5" cy="215" r="18" />
+                            <circle cx="334.5" cy="215" r="6" />
+                        </g>
+                        <g class="point">
+                            <title>Together: ₱499 · 600 audio + 600 video min · 8 features</title>
+                            <circle class="hit" cx="600" cy="50" r="18" />
+                            <circle cx="600" cy="50" r="6" />
+                        </g>
+                        <g class="pointLabel">
+                            <text x="84" y="228"><tspan>Free</tspan> · 4 features</text>
+                            <text x="348" y="240"><tspan>Plus</tspan> · 6 features</text>
+                            <text x="586" y="36" text-anchor="end"><tspan>Together</tspan> · 8 features</text>
+                        </g>
+                    </svg>
+                    <table class="sr">
+                        <caption>
+                            Price and value of each package
+                        </caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Package</th>
+                                <th scope="col">Monthly price</th>
+                                <th scope="col">Call minutes</th>
+                                <th scope="col">Features</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Free</th>
+                                <td>₱0</td>
+                                <td>0</td>
+                                <td>4</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Plus</th>
+                                <td>₱249</td>
+                                <td>300</td>
+                                <td>6</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Together</th>
+                                <td>₱499</td>
+                                <td>1,200</td>
+                                <td>8</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </figure>
+            </section>
+
+            <section class="compare" aria-labelledby="compareTitle">
+                <h2 id="compareTitle">Compare packages</h2>
+                <div class="scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col"><span class="sr">Feature</span></th>
+                                <th scope="col">Free</th>
+                                <th scope="col">Plus</th>
+                                <th scope="col">Together</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Daily question &amp; activities</th>
+                                <td>✓</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Saved questions</th>
+                                <td>✓</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Couples’ guide PDF</th>
+                                <td>✓</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Audio calls</th>
+                                <td class="no">—</td>
+                                <td>300 min</td>
+                                <td>600 min</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Video calls</th>
+                                <td class="no">—</td>
+                                <td class="no">—</td>
+                                <td>HD · 600 min</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Play activities during a call</th>
+                                <td class="no">—</td>
+                                <td>✓</td>
+                                <td>✓</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Cost per call hour</th>
+                                <td class="no">—</td>
+                                <td>₱49.80</td>
+                                <td><b>₱24.95</b></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th scope="row">Monthly price</th>
+                                <td>₱0</td>
+                                <td>₱249</td>
+                                <td>₱499</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+        {% endblock %}

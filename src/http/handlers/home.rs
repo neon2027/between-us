@@ -1,5 +1,9 @@
-use laravel::view::Html;
+use laravel::auth::Auth;
+use laravel::prelude::*;
+use laravel::view::View;
 
-pub async fn show() -> Html {
-    Html::raw(include_str!("../../../resources/between-us/index.html"))
+use crate::models::User;
+
+pub async fn show(auth: Auth<User>) -> laravel::Result<View> {
+    Ok(view("between-us.home", data! { user => auth.user().await? }))
 }

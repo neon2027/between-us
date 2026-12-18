@@ -1,12 +1,11 @@
 use laravel::testing::prelude::*;
 
 #[laravel::test]
-async fn visitors_can_play_and_download_the_guide_without_a_session(app: Application) {
+async fn visitors_can_play_and_download_the_guide_without_signing_in(app: Application) {
     app.get("/")
         .await
         .assert_ok()
         .assert_header_contains("content-type", "text/html")
-        .assert_header_missing("set-cookie")
         .assert_see_text_in_order(&[
             "Today’s question",
             "Answer together",
@@ -20,7 +19,33 @@ async fn visitors_can_play_and_download_the_guide_without_a_session(app: Applica
         .assert_see_html(r#"href="/between-us-assets/main.css""#)
         .assert_see_html(r#"src="/between-us-assets/main.js""#)
         .assert_see_html(r#"src="/between-us-assets/cover.png""#)
-        .assert_see_html(r#"href="/guide/download""#);
+        .assert_see_html(r#"href="/guide/download""#)
+        .assert_see_html(r#"href="/pricing""#)
+        .assert_see_html(r#"href="/login""#)
+        .assert_dont_see_text("₱");
+}
+
+#[laravel::test]
+async fn the_pricing_page_compares_the_packages(app: Application) {
+    app.get("/pricing")
+        .await
+        .assert_ok()
+        .assert_header_contains("content-type", "text/html")
+        .assert_see_text_in_order(&[
+            "Free",
+            "₱0",
+            "Plus",
+            "₱249",
+            "Audio calls · 300 min / month",
+            "Together",
+            "₱499",
+            "HD video calls · 600 min / month",
+            "More time together for every peso",
+            "Compare packages",
+        ])
+        .assert_see_html(r#"href="/between-us-assets/pricing.css""#)
+        .assert_see_html(r#"role="img""#)
+        .assert_dont_see_html("main.js");
 }
 
 #[laravel::test]
@@ -28,6 +53,8 @@ async fn the_browser_can_load_the_activity_assets(app: Application) {
     for name in [
         "main.js",
         "main.css",
+        "pricing.css",
+        "auth.css",
         "love.svg",
         "bay.png",
         "cover.png",

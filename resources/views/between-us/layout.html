@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <meta name="description" content="{% block description %}BetweenUs: a little time for two.{% endblock %}" />
+        <title>BetweenUs • {% block title %}{% endblock %}</title>
+        <link rel="icon" href="/between-us-assets/love.svg" />
+        <link rel="stylesheet" href="/between-us-assets/main.css" />
+        {% block styles %}{% endblock %}
+    </head>
+    <body>
+        <header>
+            <a class="brand" href="/"
+                ><img src="/between-us-assets/love.svg" width="40" height="36" alt="" />BetweenUs</a
+            >
+            <nav>
+                <a href="/">Home</a><a href="/#play">Activities</a><a href="/#guide">Couples’ guide</a
+                ><a href="/pricing" {% block pricing_current %}{% endblock %}>Pricing</a>
+            </nav>
+            {% include "between-us.account-link" %}
+        </header>
+        <main>{% block content %}{% endblock %}</main>
+        <footer>
+            <span>BetweenUs</span>
+            <div><a class="text" href="/">Back to activities</a></div>
+        </footer>
+    </body>
+</html>
