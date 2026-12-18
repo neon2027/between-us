@@ -1,7 +1,9 @@
 use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::prelude::*;
 
-use crate::http::handlers::{account, call_minutes, calls, home, pricing, sessions, social, test_plans, test_sessions};
+use crate::http::handlers::{
+    account, call_ice_servers, call_minutes, calls, home, pricing, sessions, social, test_plans, test_sessions,
+};
 
 pub fn routes(route: &mut Router) {
     route.get("/", home::show);
@@ -20,6 +22,7 @@ pub fn routes(route: &mut Router) {
         route.post("/calls", calls::store);
         route.get("/calls/{call}", calls::show);
         route.post("/calls/{call}/minutes", call_minutes::store);
+        route.post("/calls/{call}/ice-servers", call_ice_servers::store);
         route.post("/logout", sessions::destroy);
     });
 }
