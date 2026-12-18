@@ -16,8 +16,8 @@ async fn visitors_can_play_and_download_the_guide_without_signing_in(app: Applic
             "Seven Little Dates",
             "Download guide",
         ])
-        .assert_see_html(r#"href="/between-us-assets/main.css""#)
-        .assert_see_html(r#"src="/between-us-assets/main.js""#)
+        .assert_see_html(r#"href="/between-us-assets/main.css?v="#)
+        .assert_see_html(r#"src="/between-us-assets/main.js?v="#)
         .assert_see_html(r#"src="/between-us-assets/cover.png""#)
         .assert_see_html(r#"href="/guide/download""#)
         .assert_see_html(r#"href="/pricing""#)
@@ -43,7 +43,7 @@ async fn the_pricing_page_compares_the_packages(app: Application) {
             "More time together for every peso",
             "Compare packages",
         ])
-        .assert_see_html(r#"href="/between-us-assets/pricing.css""#)
+        .assert_see_html(r#"href="/between-us-assets/pricing.css?v="#)
         .assert_see_html(r#"role="img""#)
         .assert_dont_see_html("main.js");
 }
