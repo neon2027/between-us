@@ -1,5 +1,6 @@
 use laravel::auth::social::Provider;
 use laravel::auth::{Authenticatable, RememberToken};
+use laravel::console::clap;
 use laravel::hash::PasswordHash;
 use laravel::model::{Faker, IntoCreate, create, factory, model};
 use laravel::prelude::*;
@@ -27,7 +28,7 @@ pub struct User {
     pub updated_at: Timestamp,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum)]
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize, Enum, clap::ValueEnum)]
 #[serde(rename_all = "snake_case")]
 pub enum Plan {
     Free,
