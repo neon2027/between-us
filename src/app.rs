@@ -22,6 +22,9 @@ pub fn configure() -> ApplicationBuilder {
                 .channels(routes::channels::routes)
                 .health("/up");
         })
+        .with_views(|views, _| {
+            views.share("asset_version", env!("ASSETS_VERSION"));
+        })
         .with_middleware(|middleware, _| {
             middleware.web(|web| {
                 web.append(inertia::middleware(HandleInertiaRequests))

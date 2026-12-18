@@ -2,9 +2,9 @@
 {% block title %}{{ kind }} call{% endblock %}
 {% block styles %}
 <meta name="csrf-token" content="{{ csrf_token() }}" />
-<link rel="stylesheet" href="/between-us-assets/auth.css" />
-<link rel="stylesheet" href="/between-us-assets/call.css" />
-{% if allowed %}<script defer src="/between-us-assets/call.js"></script>{% endif %}
+<link rel="stylesheet" href="/between-us-assets/auth.css?v={{ asset_version }}" />
+<link rel="stylesheet" href="/between-us-assets/call.css?v={{ asset_version }}" />
+{% if allowed %}<script defer src="/between-us-assets/call.js?v={{ asset_version }}"></script>{% endif %}
 {% endblock %}
 {% block content %}
 <section class="panel room">

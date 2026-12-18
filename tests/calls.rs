@@ -114,7 +114,7 @@ async fn partners_join_the_call_room_by_its_link(app: Application) -> laravel::R
         .assert_see_html(r#"data-code="room-123""#)
         .assert_see_html(r#"data-kind="video""#)
         .assert_see_html(r#"id="camera""#)
-        .assert_see_html(r#"src="/between-us-assets/call.js""#);
+        .assert_see_html(r#"src="/between-us-assets/call.js?v="#);
 
     app.get("/calls/missing").acting_as(&partner).await.assert_not_found();
 
