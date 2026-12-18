@@ -16,6 +16,7 @@ pub fn configure() -> ApplicationBuilder {
         })
         .with_routing(|routing, _| {
             routing
+                .web(routes::web::routes)
                 .routes(routes::between_us::routes)
                 .api(routes::api::routes)
                 .channels(routes::channels::routes)

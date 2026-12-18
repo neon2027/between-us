@@ -1,0 +1,82 @@
+.room {
+    max-width: 860px;
+}
+.stage {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 14px;
+    margin: 8px 0 18px;
+}
+.stage figure {
+    position: relative;
+    margin: 0;
+    border-radius: 18px;
+    background: var(--ink);
+    color: white;
+    min-height: 120px;
+    overflow: hidden;
+    display: grid;
+    align-content: end;
+}
+.stage video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+}
+.stage.video figure {
+    aspect-ratio: 4 / 3;
+}
+.stage.audio video {
+    display: none;
+}
+.stage figcaption {
+    position: relative;
+    padding: 12px 14px 4px;
+    font-weight: 700;
+    text-align: left;
+}
+.stage meter {
+    position: relative;
+    width: calc(100% - 28px);
+    margin: 0 14px 14px;
+    height: 8px;
+}
+.timer {
+    margin: 0 0 18px;
+}
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+.controls button:disabled {
+    opacity: 0.45;
+    cursor: default;
+    transform: none;
+    box-shadow: none;
+}
+.share {
+    display: grid;
+    gap: 8px;
+    margin-top: 24px;
+    font-weight: 700;
+    text-align: left;
+}
+.share input {
+    font: inherit;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid #e1d5d6;
+    background: white;
+}
+.room > .btn {
+    margin: 4px;
+}
+@media (max-width: 660px) {
+    .stage {
+        grid-template-columns: 1fr;
+    }
+}

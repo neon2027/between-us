@@ -1,0 +1,120 @@
+.panel {
+    max-width: 520px;
+    margin: 48px auto 64px;
+    padding: 40px 36px;
+    border-radius: 24px;
+    background: #f5edf3;
+    text-align: center;
+}
+.panel .label {
+    justify-content: center;
+}
+.panel h1 {
+    margin: 14px auto 10px;
+    font-size: clamp(2rem, 3.4vw, 2.6rem);
+}
+.panel p {
+    margin: 0 auto 26px;
+}
+.panel .status {
+    background: #ffdfdf;
+    border-radius: 14px;
+    padding: 12px 16px;
+    color: var(--ink);
+}
+.google {
+    width: 100%;
+    background: white;
+    color: var(--ink);
+    border: 1px solid #e1d5d6;
+}
+.google .icon {
+    width: 20px;
+    height: 20px;
+}
+.shortcut {
+    margin-top: 22px;
+    padding-top: 22px;
+    border-top: 1px dashed #d8c6d0;
+    display: grid;
+    justify-items: center;
+}
+.shortcut button {
+    width: 100%;
+}
+.panel dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px 20px;
+    text-align: left;
+    background: white;
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin: 22px 0 26px;
+}
+.panel dt {
+    font-weight: 700;
+}
+.panel dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.panel h2 {
+    margin: 30px 0 6px;
+    font-size: 1.5rem;
+}
+.calls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.calls form {
+    display: grid;
+    gap: 6px;
+}
+.calls small {
+    margin: 0;
+}
+.calls .locked {
+    background: #fff;
+    color: #8a7b8c;
+    border: 1px dashed #c9b9c3;
+}
+.switcher {
+    margin-top: 26px;
+    padding: 18px;
+    border: 1px dashed #d8c6d0;
+    border-radius: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+.switcher label {
+    font-weight: 700;
+}
+.switcher select {
+    font: inherit;
+    min-height: 43px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid #e1d5d6;
+    background: white;
+}
+.switcher small {
+    flex-basis: 100%;
+    margin: 0;
+}
+.signout {
+    margin-top: 22px;
+}
+.shortcut form {
+    width: 100%;
+    margin-bottom: 10px;
+}
+@media (max-width: 660px) {
+    .calls {
+        grid-template-columns: 1fr;
+    }
+}

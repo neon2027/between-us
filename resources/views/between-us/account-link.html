@@ -1,0 +1,5 @@
+{% if user %}
+<a class="btn light" href="/account">{{ user.name }}</a>
+{% else %}
+<a class="btn light" href="/login">Sign in</a>
+{% endif %}

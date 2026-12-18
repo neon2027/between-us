@@ -48,9 +48,12 @@
                 ><img src="/between-us-assets/love.svg" width="40" height="36" alt="" />BetweenUs</a
             >
             <nav><a href="#home">Home</a><a href="#play">Activities</a><a href="#guide">Couples’ guide</a></nav>
-            <button class="light" id="saved">
-                <svg class="icon"><use href="#save" /></svg>Saved<span id="count"></span>
-            </button>
+            <div class="actions">
+                <button class="light" id="saved">
+                    <svg class="icon"><use href="#save" /></svg>Saved<span id="count"></span>
+                </button>
+                {% include "between-us.account-link" %}
+            </div>
         </header>
         <main>
             <section class="hero" aria-labelledby="question">
@@ -231,7 +234,13 @@
                 </div>
             </section>
         </main>
-        <footer><span>BetweenUs</span><button class="text" id="privacy">How your data stays private</button></footer>
+        <footer>
+            <span>BetweenUs</span>
+            <div>
+                <a class="text" href="/pricing">Pricing</a
+                ><button class="text" id="privacy">How your data stays private</button>
+            </div>
+        </footer>
         <dialog aria-labelledby="title">
             <button id="close" aria-label="Close">×</button>
             <div id="inside"></div>

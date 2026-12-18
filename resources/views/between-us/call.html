@@ -1,0 +1,62 @@
+{% extends "between-us.layout" %}
+{% block title %}{{ kind }} call{% endblock %}
+{% block styles %}
+<meta name="csrf-token" content="{{ csrf_token() }}" />
+<link rel="stylesheet" href="/between-us-assets/auth.css" />
+<link rel="stylesheet" href="/between-us-assets/call.css" />
+{% if allowed %}<script defer src="/between-us-assets/call.js"></script>{% endif %}
+{% endblock %}
+{% block content %}
+<section class="panel room">
+    <div class="label">{{ kind }} call · {{ plan }}</div>
+    {% if allowed %}
+    <h1>Call with your partner</h1>
+    <div
+        id="call"
+        data-code="{{ call.code }}"
+        data-kind="{{ call.kind }}"
+        data-user="{{ user.id }}"
+        data-key="{{ server.key }}"
+        data-host="{{ server.host }}"
+        data-port="{{ server.port }}"
+        data-scheme="{{ server.scheme }}"
+    >
+        <p id="callStatus" role="status">Press Join when you’re ready.</p>
+
+        <div class="stage {{ call.kind }}">
+            <figure class="remote">
+                <video id="remoteVideo" autoplay playsinline></video>
+                <figcaption id="remoteName">Waiting for your partner…</figcaption>
+                <meter id="remoteLevel" min="0" max="1" value="0" aria-label="Partner’s volume"></meter>
+            </figure>
+            <figure class="local">
+                <video id="localVideo" autoplay playsinline muted></video>
+                <figcaption>You</figcaption>
+                <meter id="localLevel" min="0" max="1" value="0" aria-label="Your volume"></meter>
+            </figure>
+        </div>
+
+        <p class="timer"><b id="elapsed">0:00</b> this call · <b id="used">{{ used }}</b> of {{ minutes }} {{ kind|lower }} min used this month on {{ plan }}</p>
+
+        <div class="controls">
+            <button id="join" type="button">Join call</button>
+            <button id="mute" class="light" type="button" disabled>Mute</button>
+            {% if call.kind == "video" %}
+            <button id="camera" class="light" type="button" disabled>Camera off</button>
+            {% endif %}
+            <button id="hangup" class="light" type="button" disabled>Hang up</button>
+        </div>
+
+        <label class="share">
+            Send this link to your partner
+            <input readonly value="{{ app_url }}/calls/{{ call.code }}" onfocus="this.select()" />
+        </label>
+    </div>
+    {% else %}
+    <h1>You can’t join this call</h1>
+    <p class="status" role="status">{{ denied }}</p>
+    <a class="btn" href="/account">Change package</a>
+    <a class="btn light" href="/pricing">See packages</a>
+    {% endif %}
+</section>
+{% endblock %}

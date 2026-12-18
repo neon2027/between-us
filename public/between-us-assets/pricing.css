@@ -1,0 +1,259 @@
+.intro {
+    text-align: center;
+    padding: 36px 0 30px;
+}
+.intro .label {
+    justify-content: center;
+}
+.intro h1 {
+    margin: 14px auto 10px;
+}
+.intro p {
+    max-width: 560px;
+    margin: 0 auto;
+}
+.plans {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+.plan {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    border-radius: 22px;
+    padding: 28px 26px;
+}
+.plan.best {
+    box-shadow: 0 0 0 3px #dd526c;
+}
+.badge {
+    position: absolute;
+    top: -13px;
+    right: 22px;
+    background: var(--berry);
+    color: white;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 99px;
+}
+.plan h2 {
+    font-size: 1.6rem;
+}
+.price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin-top: 12px;
+}
+.price b {
+    font:
+        700 2.6rem Fraunces,
+        Georgia,
+        serif;
+    letter-spacing: -0.04em;
+}
+.price span {
+    color: #614d64;
+}
+.plan p {
+    margin: 8px 0 18px;
+}
+.plan ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 26px;
+    flex: 1;
+    display: grid;
+    gap: 11px;
+    align-content: start;
+}
+.plan li {
+    display: flex;
+    gap: 10px;
+    line-height: 1.35;
+}
+.plan li:before {
+    content: '✓';
+    font-weight: 700;
+    color: var(--berry);
+}
+.plan li.no {
+    color: #8a7b8c;
+    text-decoration: line-through;
+}
+.plan li.no:before {
+    content: '—';
+    color: #8a7b8c;
+}
+.plan button:disabled {
+    background: #fff9;
+    color: #614d64;
+    cursor: default;
+    transform: none;
+    box-shadow: none;
+}
+.value {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 40px;
+    align-items: center;
+    border-radius: 24px;
+    background: #f5edf3;
+    padding: 40px 36px;
+}
+.value h2 {
+    margin-top: 8px;
+}
+.tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.tiles div {
+    background: white;
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: grid;
+    gap: 4px;
+}
+.tiles b {
+    font:
+        700 1.7rem Fraunces,
+        Georgia,
+        serif;
+    letter-spacing: -0.03em;
+}
+.tiles span {
+    color: #614d64;
+    font-size: 0.9rem;
+}
+.tiles .best {
+    box-shadow: inset 0 0 0 2px #dd526c;
+}
+figure {
+    margin: 0;
+    background: var(--paper);
+    border-radius: 18px;
+    padding: 18px 14px 8px;
+}
+figure svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    font-family: DM, Arial, sans-serif;
+}
+.grid line {
+    stroke: #eadfe4;
+    stroke-width: 1;
+}
+.axis {
+    stroke: #c9b9c3;
+    stroke-width: 1;
+}
+.ticks text {
+    fill: #614d64;
+    font-size: 13px;
+}
+.axisTitle {
+    fill: #614d64;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+.line {
+    fill: none;
+    stroke: var(--berry);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+.point circle {
+    fill: var(--berry);
+    stroke: var(--paper);
+    stroke-width: 2;
+    transition: r 0.15s;
+}
+.point .hit {
+    fill: transparent;
+    stroke: none;
+}
+.point:hover circle:not(.hit) {
+    r: 8;
+}
+.pointLabel text {
+    fill: var(--ink);
+    font-size: 13px;
+}
+.pointLabel tspan {
+    font-weight: 700;
+}
+.compare {
+    margin: 56px 0 40px;
+}
+.compare h2 {
+    margin-bottom: 18px;
+}
+.scroll {
+    overflow-x: auto;
+}
+.compare table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+}
+.compare th,
+.compare td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #eadfe4;
+    text-align: center;
+}
+.compare th[scope='row'] {
+    text-align: left;
+    font-weight: 400;
+}
+.compare thead th {
+    font:
+        700 1.2rem Fraunces,
+        Georgia,
+        serif;
+}
+.compare thead th:last-child,
+.compare td:last-child {
+    background: #fff4e0;
+}
+.compare tfoot th,
+.compare tfoot td {
+    font-weight: 700;
+    border-bottom: 0;
+}
+.compare .no {
+    color: #8a7b8c;
+}
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+@media (max-width: 900px) {
+    .value {
+        grid-template-columns: 1fr;
+        padding: 30px 22px;
+    }
+}
+@media (max-width: 760px) {
+    .plans {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+    .tiles {
+        grid-template-columns: 1fr;
+    }
+}
